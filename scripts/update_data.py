@@ -9,13 +9,13 @@
 import csv, re, io, sys, urllib.request, subprocess, datetime
 
 SHEETS = {
-    # 2026-11：gid=None 表示「待接入」（表未公开/gid未知）→ 跳过该源、保留看板现有数据。
-    # 个人表「11月-渠道投放每日业绩」两 tab：收费APP gid0 / 免费APP gid1317263621（每人4列同10月；免费段新增程清，悦达照旧跳过）
-    'charge': ('1AkoioAiK4Py54oxWjOlVmDOReVdSNc4HwLqteNZam6U', '0'),
-    'box':    ('1AkoioAiK4Py54oxWjOlVmDOReVdSNc4HwLqteNZam6U', '1317263621'),
-    'orders': ('1Mz0qxy6jZYQZsXAJ1rUXd6BZXZGbKQj9Erl56FjVoYc', '0'),  # 「11月-渠道支出明细」18列同10月
-    # 收费+免费产品「11月-渠道投放产品日」：老格式两段，列结构同10月
-    'prodAll': ('1C2yb0lHRmpb2H2F4UqQzTIXvL9WLjZUQ6GXzSCjObWc', '0'),
+    # 2026-12：gid=None 表示「待接入」（表未公开/gid未知）→ 跳过该源、保留看板现有数据。
+    # 个人表「12月-渠道投放每日业绩」两 tab：收费APP gid1561371652 / 免费APP gid1584405325（结构同11月；收费段新增「渠道中心」列）
+    'charge': ('1nuXRWJ68NNlkENi-b61dzrsGdbDFyp0KIZ1OF31fG2M', '1561371652'),
+    'box':    ('1nuXRWJ68NNlkENi-b61dzrsGdbDFyp0KIZ1OF31fG2M', '1584405325'),
+    'orders': ('14lc20B1dkFruif-eP9PwRn3S7AxPPo07iC1gz4AKG_Q', '0'),  # 「12月-渠道支出明细」18列同11月
+    # 收费+免费产品「12月-渠道投放产品日」：老格式两段，列结构同11月
+    'prodAll': ('1E87-G1TXA5Z8xe6_lDy8KBt_uT1NAQNDHvI1kxOBv9w', '0'),
 }
 
 def ready(key):
@@ -405,8 +405,7 @@ def main():
     if f"'{mlabel}': {{" not in html:
         sys.exit(f'[ERROR] monthConfigs 无当月键 {mlabel}，需手工建框架')
 
-    prod_all = fetch('prodAll')
-    allp = build_products(prod_all, dprefix, mlabel)
+    allp = build_products(fetch('prodAll'), dprefix, mlabel) if ready('prodAll') else []
     # 整表为0 = 源表被清空或换成下月模板，不能覆盖当月已有数据
     keep_products = sum(p['total'] for p in allp) == 0
     if keep_products:
@@ -414,7 +413,7 @@ def main():
     do_personal = ready('charge') and ready('box')
     people, pdaily, names = build_personal(fetch('charge'), fetch('box'), mlabel, dprefix) if do_personal else ([], [], [])
     ords = build_orders(fetch('orders')) if ready('orders') else []
-    for k, on in (('个人', do_personal), ('订单', ready('orders'))):
+    for k, on in (('个人', do_personal), ('订单', ready('orders')), ('产品', ready('prodAll'))):
         if not on:
             print(f'[WARN] {k}源表待接入(SHEETS gid=None)，本次跳过、保留看板现有{k}数据')
 
