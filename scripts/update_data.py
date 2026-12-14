@@ -13,7 +13,7 @@ SHEETS = {
     # 个人表「12月-渠道投放每日业绩」两 tab：收费APP gid1561371652 / 免费APP gid1584405325（结构同11月；收费段新增「渠道中心」列）
     'charge': ('1nuXRWJ68NNlkENi-b61dzrsGdbDFyp0KIZ1OF31fG2M', '1561371652'),
     'box':    ('1nuXRWJ68NNlkENi-b61dzrsGdbDFyp0KIZ1OF31fG2M', '1584405325'),
-    'orders': ('14lc20B1dkFruif-eP9PwRn3S7AxPPo07iC1gz4AKG_Q', '0'),  # 「12月-渠道支出明细」18列同11月
+    'orders': ('1seSb-hHgHD4CICLBDFKdSZxRo7s1siitO6ojz4Jzh9I', '0'),  # 「12月-渠道支出明细」2026-12-14 换新表（旧表 14lc20… 已关闭公开），18列同11月
     # 收费+免费产品「12月-渠道投放产品日」：老格式两段，列结构同11月
     'prodAll': ('1E87-G1TXA5Z8xe6_lDy8KBt_uT1NAQNDHvI1kxOBv9w', '0'),
 }
